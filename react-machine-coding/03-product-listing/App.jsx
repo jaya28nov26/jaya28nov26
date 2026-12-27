@@ -55,7 +55,12 @@ function App() {
           <p>{item.title}</p>
           <p>{item.price}</p>
           <button onClick={() => compareProductHandler(item)}>Compare Product</button>
-          <button onClick={() => removeProductHandler(item.id)}>Remove Item </button></li>)}
+          {selectedProduct.some((product) => product.id === item.id) && (
+            <button onClick={() => removeProductHandler(item.id)}>
+              Remove Item
+            </button>
+          )}
+        </li>)}
 
       </ul>
       <h2>Selected Products for Comparison</h2>
